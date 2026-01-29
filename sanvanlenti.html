@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>San Valentín 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff4f8b, #1c1c1c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: white;
+      overflow: hidden;
+    }
+
+    .pantalla {
+      display: none;
+      animation: fadeIn 1s ease;
+    }
+
+    .pantalla.activa {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .tarjeta {
+      background: rgba(0, 0, 0, 0.65);
+      border-radius: 25px;
+      padding: 35px 40px;
+      text-align: center;
+      max-width: 450px;
+      box-shadow: 0 0 25px rgba(255, 105, 180, 0.7);
+      animation: flotar 3s ease-in-out infinite;
+    }
+
+    h1, h2, p {
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff5fa2, #ff9ccf);
+      color: #1c1c1c;
+      font-weight: bold;
+      transition: transform 0.2s, box-shadow 0.3s;
+      margin: 10px;
+      box-shadow: 0 0 12px rgba(255, 182, 193, 0.8);
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px rgba(255, 182, 193, 1);
+    }
+
+    .botones {
+      position: relative;
+      height: 120px;
+    }
+
+    #no {
+      position: absolute;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .texto-amor {
+      position: absolute;
+      color: rgba(255, 182, 193, 0.9);
+      font-size: 18px;
+      font-weight: bold;
+      animation: flotarTexto 8s linear infinite;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    @keyframes flotarTexto {
+      from { transform: translateY(-50px); opacity: 1; }
+      to { transform: translateY(110vh); opacity: 0; }
+    }
+
+    .corazon {
+      position: absolute;
+      color: rgba(255,255,255,0.7);
+      font-size: 22px;
+      animation: caer 6s linear infinite;
+    }
+
+    @keyframes caer {
+      from { transform: translateY(-100px); opacity: 1; }
+      to { transform: translateY(110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla 1 -->
+  <div class="pantalla activa" id="pantalla1">
+    <div class="tarjeta">
+      <h1>💌 Hola, bienvenido 💌</h1>
+      <p>Tengo algo muy especial para ti...</p>
+      <button onclick="mostrarPantalla(2)">Entrar 💖</button>
+    </div>
+  </div>
+
+  <!-- Pantalla 2 -->
+  <div class="pantalla" id="pantalla2">
+    <div class="tarjeta">
+      <h2>✨ Quiero decirte algo ✨</h2>
+      <p>
+        Desde que llegaste a mi vida, todo es más bonito,  
+        más alegre y más especial.  
+        Cada sonrisa tuya ilumina mis días. 💕
+      </p>
+      <button onclick="mostrarPantalla(3)">Siguiente 💘</button>
+    </div>
+  </div>
+
+  <!-- Pantalla 3 -->
+  <div class="pantalla" id="pantalla3">
+    <div class="tarjeta">
+      <h1>💖 ¿Quieres ser mi San Valentín? 💖</h1>
+      <div class="botones">
+        <button onclick="respuestaSi()">Sí 😍</button>
+        <button id="no" onmouseover="moverNo()">No 😅</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pantalla 4 -->
+  <div class="pantalla" id="pantalla4">
+    <div class="tarjeta">
+      <h1>🥰 ¡Sabía que dirías que sí! 🥰</h1>
+      <p>Gracias por hacer mi vida más hermosa. 💖</p>
+    </div>
+  </div>
+
+  <script>
+    function mostrarPantalla(num) {
+      document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+      document.getElementById('pantalla' + num).classList.add('activa');
+    }
+
+    function respuestaSi() {
+      mostrarPantalla(4);
+    }
+
+    function moverNo() {
+      const btn = document.getElementById("no");
+      const contenedor = document.querySelector(".botones");
+      const maxX = contenedor.clientWidth - btn.clientWidth;
+      const maxY = contenedor.clientHeight - btn.clientHeight;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+    }
+
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.classList.add("corazon");
+      corazon.innerHTML = "💗";
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.fontSize = Math.random() * 22 + 12 + "px";
+      document.body.appendChild(corazon);
+
+      setTimeout(() => {
+        corazon.remove();
+      }, 6000);
+    }
+
+    function crearTeAmo() {
+      const texto = document.createElement("div");
+      texto.classList.add("texto-amor");
+      texto.innerHTML = "Te amo 💖";
+      texto.style.left = Math.random() * 100 + "vw";
+      texto.style.fontSize = Math.random() * 16 + 14 + "px";
+      document.body.appendChild(texto);
+
+      setTimeout(() => {
+        texto.remove();
+      }, 8000);
+    }
+
+    setInterval(crearCorazon, 350);
+    setInterval(crearTeAmo, 500);
+  </script>
+
+</body>
+</html>
